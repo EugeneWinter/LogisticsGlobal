@@ -69,14 +69,3 @@
     ```bash
     flutter run -d chrome --web-browser-flag "--disable-web-security"
     ```
-
----
-
-## 🏗 Архитектура
-
-```mermaid
-graph TD
-    Client[📱 Mobile App (Flutter)] -->|REST HTTP| API
-    Admin[🖥 Desktop App (WPF)] -->|REST HTTP| API
-    API[⚙️ ASP.NET Core Web API] <-->|EF Core| DB[(🗄 SQLite)]
-    API <-->|Http| OSM[🌍 OpenStreetMap API]
