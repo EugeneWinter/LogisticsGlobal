@@ -1,0 +1,317 @@
+﻿<Window x:Class="Logistics.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Logistics Global" Height="768" Width="1366"
+        WindowStartupLocation="CenterScreen"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        TextElement.FontWeight="Regular"
+        TextElement.FontSize="14"
+        TextOptions.TextFormattingMode="Ideal" 
+        FontFamily="{DynamicResource MaterialDesignFont}"
+        
+        WindowStyle="None" 
+        AllowsTransparency="True" 
+        Background="Transparent"
+        ResizeMode="CanResizeWithGrip">
+
+    <Window.Resources>
+        <Style x:Key="SideMenuButton" TargetType="RadioButton">
+            <Setter Property="Height" Value="55"/>
+            <Setter Property="Margin" Value="0,5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="Gray"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="10" Padding="20,0">
+                            <Grid>
+                                <Border x:Name="Indicator" Width="4" HorizontalAlignment="Left" VerticalAlignment="Stretch" 
+                                        Background="{DynamicResource PrimaryHueMidBrush}" CornerRadius="2"
+                                        Margin="-20,10,0,10" Visibility="Collapsed"/>
+                                <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter Property="Background" Value="#15673AB7"/>
+                                <Setter Property="Foreground" Value="{DynamicResource PrimaryHueMidBrush}"/>
+                                <Setter TargetName="Indicator" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#08000000"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="#F5F5F5" CornerRadius="20" Margin="10" Effect="{DynamicResource MaterialDesignShadowDepth2}"
+            MouseLeftButtonDown="Window_MouseLeftButtonDown">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="280"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="White" CornerRadius="20,0,0,20">
+                <Grid Margin="20">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0">
+                        <StackPanel Orientation="Horizontal" Margin="10,30,0,40">
+                            <materialDesign:PackIcon Kind="TruckFast" Width="35" Height="35" 
+                                                     Foreground="{DynamicResource PrimaryHueMidBrush}" VerticalAlignment="Center"/>
+                            <StackPanel Margin="15,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="LOGISTICS" FontWeight="Bold" FontSize="18" Foreground="{DynamicResource PrimaryHueMidBrush}"/>
+                                <TextBlock Text="Global System" FontSize="12" Foreground="Gray"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <TextBlock Text="НАВИГАЦИЯ" Foreground="#BBB" FontSize="12" FontWeight="Bold" Margin="15,0,0,10"/>
+
+                        <RadioButton Style="{StaticResource SideMenuButton}" IsChecked="True" Click="Menu_Orders_Click" GroupName="Menu">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="ViewList" Width="20" Height="20" Margin="0,0,15,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Заказы" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton Style="{StaticResource SideMenuButton}" Click="Menu_Tariffs_Click" GroupName="Menu">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="CurrencyUsd" Width="20" Height="20" Margin="0,0,15,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Тарифы" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton Style="{StaticResource SideMenuButton}" Click="Menu_Users_Click" GroupName="Menu">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="AccountGroup" Width="20" Height="20" Margin="0,0,15,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Пользователи" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </RadioButton>
+                    </StackPanel>
+
+                    <Grid Grid.Row="1" VerticalAlignment="Bottom" Margin="0,0,0,20">
+                        <Button Click="Logout_Click" Height="55"
+                                Style="{StaticResource MaterialDesignOutlinedButton}"
+                                BorderBrush="#FF5252" 
+                                Background="#FFF5F5"
+                                materialDesign:ButtonAssist.CornerRadius="12">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="Logout" Foreground="#FF5252" Margin="0,0,15,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="ВЫЙТИ ИЗ СИСТЕМЫ" Foreground="#FF5252" FontWeight="Bold" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Column="1" Margin="30">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,0,0,10">
+                    <Button Style="{StaticResource MaterialDesignIconButton}" ToolTip="Свернуть" Click="BtnMinimize_Click" Foreground="Gray" Width="30" Height="30">
+                        <materialDesign:PackIcon Kind="WindowMinimize"/>
+                    </Button>
+                    <Button Style="{StaticResource MaterialDesignIconButton}" ToolTip="Развернуть" Click="BtnMaximize_Click" Foreground="Gray" Width="30" Height="30">
+                        <materialDesign:PackIcon Kind="WindowMaximize"/>
+                    </Button>
+                    <Button Style="{StaticResource MaterialDesignIconButton}" ToolTip="Закрыть" Click="BtnClose_Click" Foreground="#FF5252" Width="30" Height="30">
+                        <materialDesign:PackIcon Kind="WindowClose"/>
+                    </Button>
+                </StackPanel>
+
+                <DockPanel Grid.Row="1" Margin="0,0,0,30">
+                    <StackPanel>
+                        <TextBlock Text="Добро пожаловать, Админ!" FontSize="24" FontWeight="Bold" Foreground="#333"/>
+                        <TextBlock x:Name="CurrentDateText" Text="Загрузка даты..." FontSize="14" Foreground="Gray" Margin="0,5,0,0"/>
+                    </StackPanel>
+
+                    <Button DockPanel.Dock="Right" Content="Обновить" Click="Refresh_Click"
+                            Style="{StaticResource MaterialDesignRaisedButton}" 
+                            materialDesign:ButtonAssist.CornerRadius="20"
+                            Height="40" Margin="20,0,0,0"/>
+                </DockPanel>
+
+                <Grid Grid.Row="2" Margin="0,0,0,30">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <materialDesign:Card Grid.Column="0" Padding="20" UniformCornerRadius="20" Effect="{DynamicResource MaterialDesignShadowDepth1}">
+                        <StackPanel>
+                            <materialDesign:PackIcon Kind="TruckDelivery" Foreground="{DynamicResource PrimaryHueMidBrush}" Width="30" Height="30" Margin="0,0,0,10"/>
+                            <TextBlock Text="Всего Заказов" Foreground="Gray" FontSize="13"/>
+                            <TextBlock x:Name="StatTotalOrders" Text="0" FontSize="28" FontWeight="Bold" Foreground="#333"/>
+                        </StackPanel>
+                    </materialDesign:Card>
+
+                    <materialDesign:Card Grid.Column="2" Padding="20" UniformCornerRadius="20" Effect="{DynamicResource MaterialDesignShadowDepth1}">
+                        <StackPanel>
+                            <materialDesign:PackIcon Kind="Finance" Foreground="Green" Width="30" Height="30" Margin="0,0,0,10"/>
+                            <TextBlock Text="Общая Выручка" Foreground="Gray" FontSize="13"/>
+                            <TextBlock x:Name="StatTotalRevenue" Text="₽ 0" FontSize="28" FontWeight="Bold" Foreground="#333"/>
+                        </StackPanel>
+                    </materialDesign:Card>
+
+                    <materialDesign:Card Grid.Column="4" Padding="20" UniformCornerRadius="20" Effect="{DynamicResource MaterialDesignShadowDepth1}">
+                        <StackPanel>
+                            <materialDesign:PackIcon Kind="TagOutline" Foreground="Orange" Width="30" Height="30" Margin="0,0,0,10"/>
+                            <TextBlock Text="Активные Тарифы" Foreground="Gray" FontSize="13"/>
+                            <TextBlock x:Name="StatActiveTariffs" Text="0" FontSize="28" FontWeight="Bold" Foreground="#333"/>
+                        </StackPanel>
+                    </materialDesign:Card>
+                </Grid>
+
+                <materialDesign:Card Grid.Row="3" UniformCornerRadius="20" Padding="0" Effect="{DynamicResource MaterialDesignShadowDepth1}">
+                    <Grid>
+                        <DataGrid x:Name="OrdersGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                              HeadersVisibility="All" GridLinesVisibility="Horizontal"
+                              CanUserAddRows="False" Background="White"
+                              materialDesign:DataGridAssist.CellPadding="15"
+                              SelectionMode="Single"
+                              LoadingRow="OrdersGrid_LoadingRow">
+
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Binding="{Binding Id}" Header="ID" Width="50" Foreground="Gray"/>
+
+                                <DataGridTemplateColumn Header="КЛИЕНТ" Width="150">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <materialDesign:PackIcon Kind="Account" VerticalAlignment="Center" Foreground="{DynamicResource PrimaryHueMidBrush}" Margin="0,0,5,0"/>
+                                                <TextBlock Text="{Binding User.FullName}" FontWeight="Bold" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+
+                                <DataGridTextColumn Binding="{Binding Description}" Header="ГРУЗ" Width="150" FontWeight="Bold"/>
+
+                                <DataGridTextColumn Binding="{Binding SenderAddress}" Header="ОТКУДА" Width="*"/>
+                                <DataGridTextColumn Binding="{Binding ReceiverAddress}" Header="КУДА" Width="*"/>
+
+                                <DataGridTemplateColumn Header="СТАТУС" Width="130">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Border Background="#F0F2F5" CornerRadius="10" Padding="10,5" HorizontalAlignment="Left">
+                                                <TextBlock Text="{Binding StatusName}" Foreground="{DynamicResource PrimaryHueMidBrush}" FontWeight="SemiBold"/>
+                                            </Border>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+
+                                <DataGridTextColumn Binding="{Binding TotalPrice, StringFormat=C}" Header="СУММА" Width="100" FontWeight="Bold"/>
+
+                                <DataGridTemplateColumn Width="70">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button Style="{StaticResource MaterialDesignIconButton}" Click="DeleteOrder_Click" ToolTip="Удалить">
+                                                <materialDesign:PackIcon Kind="TrashCanOutline" Foreground="#FF5252"/>
+                                            </Button>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <Grid x:Name="TariffsPanel" Visibility="Collapsed" Margin="30">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <Border Grid.Row="0" Background="#F9F9F9" CornerRadius="15" Padding="20" Margin="0,0,0,20">
+                                <StackPanel Orientation="Horizontal">
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,20,0">
+                                        <TextBlock Text="Добавить тариф" FontWeight="Bold" Foreground="{DynamicResource PrimaryHueMidBrush}" Margin="0,0,0,5"/>
+                                        <TextBlock Text="Укажите цены" FontSize="12" Foreground="Gray"/>
+                                    </StackPanel>
+                                    <TextBox x:Name="TariffNameBox" materialDesign:HintAssist.Hint="Название" Width="150" Margin="0,0,15,0" Style="{StaticResource MaterialDesignFloatingHintTextBox}"/>
+                                    <TextBox x:Name="PriceKmBox" materialDesign:HintAssist.Hint="Цена/КМ" Width="100" Margin="0,0,15,0" Style="{StaticResource MaterialDesignFloatingHintTextBox}"/>
+                                    <TextBox x:Name="PriceKgBox" materialDesign:HintAssist.Hint="Цена/КГ" Width="100" Margin="0,0,15,0" Style="{StaticResource MaterialDesignFloatingHintTextBox}"/>
+                                    <Button Content="Создать" Click="AddTariff_Click" Style="{StaticResource MaterialDesignRaisedButton}" materialDesign:ButtonAssist.CornerRadius="15" Height="40"/>
+                                </StackPanel>
+                            </Border>
+
+                            <DataGrid Grid.Row="1" x:Name="TariffsGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" Background="White">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Binding="{Binding Name}" Header="НАЗВАНИЕ" Width="*" FontWeight="Bold"/>
+                                    <DataGridTextColumn Binding="{Binding PricePerKm, StringFormat=C}" Header="ЦЕНА ЗА КМ" Width="150"/>
+                                    <DataGridTextColumn Binding="{Binding PricePerKg, StringFormat=C}" Header="ЦЕНА ЗА КГ" Width="150"/>
+                                    <DataGridTemplateColumn Width="100">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Button Style="{StaticResource MaterialDesignIconButton}" Click="DeleteTariff_Click" Foreground="Red" ToolTip="Удалить">
+                                                    <materialDesign:PackIcon Kind="TrashCanOutline"/>
+                                                </Button>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+
+                        <Grid x:Name="UsersPanel" Visibility="Collapsed" Margin="30">
+                            <DataGrid x:Name="UsersGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                                      CanUserAddRows="False" Background="White"
+                                      materialDesign:DataGridAssist.CellPadding="15">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Binding="{Binding Id}" Header="ID" Width="50" Foreground="Gray"/>
+                                    <DataGridTextColumn Binding="{Binding Username}" Header="ЛОГИН" Width="150" FontWeight="Bold"/>
+                                    <DataGridTextColumn Binding="{Binding FullName}" Header="ФИО" Width="*"/>
+
+                                    <DataGridTemplateColumn Header="РОЛЬ" Width="150">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Border CornerRadius="10" Padding="10,4" HorizontalAlignment="Left">
+                                                    <Border.Style>
+                                                        <Style TargetType="Border">
+                                                            <Setter Property="Background" Value="#F5F5F5"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Role}" Value="1">
+                                                                    <Setter Property="Background" Value="#E1BEE7"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Border.Style>
+                                                    <TextBlock Text="{Binding RoleName}" FontWeight="SemiBold"/>
+                                                </Border>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <DataGridTemplateColumn Header="ДЕЙСТВИЯ" Width="150">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Button Content="Сменить Роль" Click="SwitchRole_Click" 
+                                                        Style="{StaticResource MaterialDesignOutlinedButton}" Height="30" FontSize="12"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+
+                    </Grid>
+                </materialDesign:Card>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
