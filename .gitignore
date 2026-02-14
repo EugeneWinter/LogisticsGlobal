@@ -1,0 +1,25 @@
+# --- Visual Studio & .NET ---
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.db
+*.db-shm
+*.db-wal
+# Исключаем локальную БД из гита, чтобы у каждого была своя версия при разработке,
+# либо (если хочешь одну на всех) убери *.db, но лучше базу не версионировать.
+
+# --- Flutter & Dart ---
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+android/.gradle
+ios/.symlinks
+ios/Pods/
+
+# --- OS specific ---
+.DS_Store
+Thumbs.db
